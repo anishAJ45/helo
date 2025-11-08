@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey, It’s Okay 🌙</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, rgba(11,11,37,0.5), rgba(0,0,0,0.5));
+    overflow: auto;
+    color: #fff;
+  }
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent url('https://i.imgur.com/YKY28eT.png') repeat top center;
+    animation: moveStars 100s linear infinite;
+  }
+  @keyframes moveStars {
+    from {background-position: 0 0;}
+    to {background-position: 10000px 5000px;}
+  }
+  .slider {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    min-height: 100vh;
+  }
+  .slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100vh;
+    background: url('images/neon saturn.jpg') no-repeat center center / contain;
+  }
+  .quote {
+    font-size: 1.5rem;
+    max-width: 700px;
+    line-height: 1.8;
+    text-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+  @media (max-width: 768px) {
+    .quote {
+      font-size: 1.2rem;
+      max-width: 90%;
+      padding: 0 10px;
+    }
+    .nav {
+      font-size: 1.5rem;
+      padding: 5px 10px;
+    }
+  }
+  @media (max-width: 480px) {
+    .quote {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .nav {
+      font-size: 1.2rem;
+    }
+  }
+  .nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+    color: #fff;
+    padding: 10px 20px;
+    transition: 0.3s;
+    z-index: 10;
+  }
+  .nav:hover {
+    color: #a6baff;
+  }
+  #prev { left: 10px; }
+  #next { right: 10px; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="slider" id="slider">
+  <div class="slide"><div class="quote">Hey… it’s okay to feel low sometimes. You don’t have to be strong every single day.</div></div>
+  <div class="slide"><div class="quote">You made mistakes? That’s fine. That’s how we learn and grow — it doesn’t make you a bad person.</div></div>
+  <div class="slide"><div class="quote">You’ve got such a good heart. Please don’t be so hard on yourself — you deserve kindness too.</div></div>
+  <div class="slide"><div class="quote">Even the stars need darkness to shine. You’re allowed to start over, brighter than before.</div></div>
+  <div class="slide"><div class="quote">You don’t have to fix everything right now. Just breathe. You’re doing your best, and that’s enough.</div></div>
+  <div class="slide"><div class="quote">Whatever happened, it doesn’t define you. You’re so much more than one moment.</div></div>
+  <div class="slide"><div class="quote">Someone out there truly cares about you — maybe more than you think. Don’t forget that, okay?</div></div>
+  <div class="slide"><div class="quote">Look up at the stars tonight… they’re proof that even in the dark, beauty exists. So do you.</div></div>
+  <div class="slide"><div class="quote">I'll be always with you.</div></div>
+</div>
+<div id="prev" class="nav">&#10094;</div>
+<div id="next" class="nav">&#10095;</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const slider = document.getElementById('slider');
+  function updateSlide() {
+    slider.style.transform = `translateY(-${current * 100}vh)`;
+  }
+  document.getElementById('next').addEventListener('click', () => {
+    current = (current + 1) % slides.length;
+    updateSlide();
+  });
+  document.getElementById('prev').addEventListener('click', () => {
+    current = (current - 1 + slides.length) % slides.length;
+    updateSlide();
+  });
+</script>
+</body>
+</html>
